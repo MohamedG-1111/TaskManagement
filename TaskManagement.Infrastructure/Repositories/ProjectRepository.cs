@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using TaskManagement.Domain.Entities;
+using TaskManagement.Domain.Entities.Projects.Entities;
 using TaskManagement.Domain.Repositories;
 using TaskManagement.Infrastructure.Persistence.Context;
 using TaskStatus = TaskManagement.Domain.Enums.TaskStatus;

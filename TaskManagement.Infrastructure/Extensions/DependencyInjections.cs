@@ -3,8 +3,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TaskManagement.Application.Abstractions.Identity;
+using TaskManagement.Application.Common.Interfaces;
 using TaskManagement.Application.Common.Settings;
+using TaskManagement.Domain.Entities.Projects.Events;
 using TaskManagement.Domain.Repositories;
+using TaskManagement.Infrastructure.Common;
+using TaskManagement.Infrastructure.EventsHandler.Project;
 using TaskManagement.Infrastructure.Identity;
 using TaskManagement.Infrastructure.Persistence.Context;
 using TaskManagement.Infrastructure.Persistence.Interceptors;
@@ -49,9 +53,11 @@ namespace TaskManagement.Infrastructure.Extensions
             services.AddScoped<IAccessTokenService, AccessTokenService>();
             services.AddScoped<DataBaseSeeding>();
             services.AddScoped<IProjectRepository, ProjectRepository>();
+            services.AddScoped<IDomainEventHandler<ProjectCreated>,ProjectCreatedHandler>();
+            services.AddScoped<IDomainEventHandler<ProjectActivated>,ProjectActivationHandler>();
+            services.AddScoped<IProjectRepository, ProjectRepository>();
+            services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
             services.Configure<JwtSettings>(config.GetSection(JwtSettings.SectionName));
-
-
 
             return services;
         }

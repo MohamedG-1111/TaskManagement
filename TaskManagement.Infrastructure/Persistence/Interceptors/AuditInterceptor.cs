@@ -31,7 +31,6 @@ public sealed class AuditInterceptor : SaveChangesInterceptor
         return ValueTask.FromResult(result);
     }
 
-    // الكود المشترك
     private void ApplyAudit(DbContext? context)
     {
         if (context is null)

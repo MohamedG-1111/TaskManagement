@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using TaskManagement.Domain.Common.Baseentity;
 using TaskManagement.Domain.Entities;
+using TaskManagement.Domain.Entities.Projects.Entities;
 using TaskManagement.Infrastructure.Identity;
 using TaskManagement.Infrastructure.Persistence.Configuration;
 
@@ -41,5 +42,7 @@ public class AppDbContext : DbContext
     }
     public DbSet<Project> Projects { get; set; }
     public DbSet<ProjectTask> Tasks { get; set; }
+
+    public DbSet<AduitLog> AduitLogs { get; set; }
 
 }

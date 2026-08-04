@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using TaskManagement.Domain.Entities;
+using TaskManagement.Domain.Entities.Projects.Entities;
 
 namespace TaskManagement.Infrastructure.Persistence.Configuration
 {

@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using TaskManagement.Application.Common.Interfaces;
 using TaskManagement.Domain.Common.Results;
 using TaskManagement.Domain.Enums;
 using TaskManagement.Domain.Errors;
@@ -10,10 +11,12 @@ public class UpdateProjectStatusCommandHandler
     : IRequestHandler<UpdateProjectStatusCommand, Result>
 {
     private readonly IUnitOfWork unitOfWork;
+    private readonly IDomainEventDispatcher domainEventDispatcher;
 
-    public UpdateProjectStatusCommandHandler(IUnitOfWork unitOfWork)
+    public UpdateProjectStatusCommandHandler(IUnitOfWork unitOfWork,IDomainEventDispatcher domainEventDispatcher)
     {
         this.unitOfWork = unitOfWork;
+        this.domainEventDispatcher = domainEventDispatcher;
     }
 
     public async Task<Result> Handle(UpdateProjectStatusCommand request, CancellationToken cancellationToken)
@@ -47,7 +50,11 @@ public class UpdateProjectStatusCommandHandler
         if (result.IsFailure)
             return result;
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+          await unitOfWork.SaveChangesAsync(cancellationToken);
+       
+            await domainEventDispatcher.DispatchAsync(project.DomainEvents, cancellationToken);
+            project.ClearDomainEvents();
+      
 
         return Result.Success();
     }

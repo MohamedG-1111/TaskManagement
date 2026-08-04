@@ -1,11 +1,12 @@
 ﻿using TaskManagement.Domain.Common.Baseentity;
 using TaskManagement.Domain.Common.Results;
+using TaskManagement.Domain.Entities.Projects.Events;
 using TaskManagement.Domain.Enums;
 using TaskManagement.Domain.Errors;
 
-namespace TaskManagement.Domain.Entities
+namespace TaskManagement.Domain.Entities.Projects.Entities
 {
-    public class Project : BaseEntity
+    public class Project : AggrateRoot
     {
         private const int NameMaxLength = 100;
         private const int DescriptionMaxLength = 500;
@@ -156,10 +157,18 @@ namespace TaskManagement.Domain.Entities
                 return Result.Failure(ProjectErrors.InvalidActivation);
 
             Status = ProjectStatus.Active;
+            AddDomainEvent(new ProjectActivated(Id,Name));
             return Result.Success();
         }
 
-        /// <summary>hasIncompleteTasks is resolved by the caller via an EXISTS query.</summary>
+        public Result RaiseCreatedEvent()
+        {
+            if (Id==null)
+                return Result.Failure(ProjectErrors.ProjectNotCreated);
+
+            AddDomainEvent(new ProjectCreated(Id, Name));
+            return Result.Success();
+        }
         public Result Complete(bool hasIncompleteTasks)
         {
             if (Status != ProjectStatus.Active)

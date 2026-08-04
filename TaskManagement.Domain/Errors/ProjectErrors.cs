@@ -29,6 +29,12 @@ public static class ProjectErrors
             "Project.DescriptionTooLong",
             "Project description cannot exceed 500 characters.");
 
+
+    public static readonly Error ProjectNotCreated =
+        Error.Failure(
+            "Project.ProjectNotCreated",
+            "Project was not created .");
+
     public static readonly Error InvalidEndDate =
         Error.Validation(
             "Project.InvalidEndDate",

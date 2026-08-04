@@ -1,4 +1,4 @@
-﻿using TaskManagement.Domain.Entities;
+﻿using TaskManagement.Domain.Entities.Projects.Entities;
 using TaskManagement.Infrastructure.Persistence.Context;
 using TaskManagement.Infrastructure.Persistence.Seeding.Models;
 
