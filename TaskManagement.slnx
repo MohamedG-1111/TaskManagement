@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/workflows/">
+    <File Path="ci.yml" />
+  </Folder>
   <Project Path="TaskManagement.Api/TaskManagement.Api.csproj" />
   <Project Path="TaskManagement.Application/TaskManagement.Application.csproj" />
   <Project Path="TaskManagement.Domain/TaskManagement.Domain.csproj" />
