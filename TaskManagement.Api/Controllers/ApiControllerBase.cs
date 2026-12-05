@@ -16,7 +16,7 @@ namespace TaskManagement.Api.Controllers
             {
                 return ApiProblemDetailsFactory.Failure(
                     result,
-                    HttpContext.TraceIdentifier
+                    HttpContext.TraceIdentifier,
                     HttpContext.Request.Path);
             }
 
